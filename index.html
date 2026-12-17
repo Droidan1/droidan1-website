@@ -31,13 +31,14 @@
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261217-1" />
+    <link rel="stylesheet" href="styles.css?v=20261217-2" />
   </head>
   <body id="top">
     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols">
       <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
       <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.5 6H18v11.5" /></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v17M5 13.5l7 7 7-7" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20.5v-17M5 10.5l7-7 7 7" /></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
@@ -72,7 +73,7 @@
         /></a>
         <nav aria-label="Main navigation" id="main-nav">
           <a href="#work">Case study</a><a href="#solutions">Services</a><a href="#approach">About</a
-          ><a href="#lab">Product lab</a>
+          ><a href="#lab">Product lab</a><a href="#media-kit">Media kit</a>
         </nav>
         <a href="#contact" class="talk"
           >Talk to Brian
@@ -534,6 +535,68 @@
           </div>
         </div>
       </section>
+      <section class="light block kit" id="media-kit" aria-labelledby="kit-title">
+        <div class="wrap">
+          <div class="kit-intro">
+            <p class="kicker">Brian Howard</p>
+            <h2 id="kit-title">Media kit.</h2>
+            <p>
+              Read about my work in retail, six software projects, and how I test new products for partners.
+            </p>
+          </div>
+          <div class="kit-pages">
+            <a
+              href="assets/media-kit/page-1-1632-20261217.webp"
+              aria-haspopup="dialog"
+              data-zoom="kit"
+              aria-label="View page 1, Profile &amp; projects"
+            >
+              <img
+                src="assets/media-kit/page-1-612-20261217.webp"
+                width="612"
+                height="792"
+                alt="Brian Howard’s profile and selected projects, with sample retail data."
+                loading="lazy"
+                decoding="async"
+              />
+              <span
+                >View page 1 <svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg
+              ></span>
+              <strong>Profile &amp; projects</strong>
+            </a>
+            <a
+              href="assets/media-kit/page-2-1632-20261217.webp"
+              aria-haspopup="dialog"
+              data-zoom="kit"
+              aria-label="View page 2, Partnerships"
+            >
+              <img
+                src="assets/media-kit/page-2-612-20261217.webp"
+                width="612"
+                height="792"
+                alt="Technology partnerships, product testing services and contact information."
+                loading="lazy"
+                decoding="async"
+              />
+              <span
+                >View page 2 <svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg
+              ></span>
+              <strong>Partnerships</strong>
+            </a>
+          </div>
+          <div class="kit-download">
+            <a
+              class="link"
+              href="Brian-Howard-Media-Kit.pdf?v=20261217-1"
+              download="Brian-Howard-Media-Kit.pdf"
+            >
+              Download PDF
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            </a>
+            <span>2 pages · 793 KB</span>
+          </div>
+        </div>
+      </section>
       <section class="contact block" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <div>
@@ -571,9 +634,9 @@
             >GitHub
             <svg class="icon" aria-hidden="true" width="24" height="24">
               <use href="#i-diagonal"></use></svg></a
-          ><a href="Brian-Howard-Media-Kit.pdf?v=20261217-1" download="Brian-Howard-Media-Kit.pdf"
+          ><a href="#media-kit"
             >Media kit
-            <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-down"></use></svg></a
+            <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-up"></use></svg></a
           ><a href="#top"
             >Back to top
             <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-up"></use></svg
@@ -583,7 +646,12 @@
     </footer>
     <dialog id="viewer" aria-labelledby="viewer-name">
       <div class="tools">
-        <strong id="viewer-name"></strong>
+        <div id="page-controls" role="group" aria-label="Media kit pages" hidden>
+          <button type="button" aria-controls="viewer-image" aria-pressed="false">Page 1</button>
+          <button type="button" aria-controls="viewer-image" aria-pressed="false">Page 2</button>
+        </div>
+        <strong id="viewer-name" aria-live="polite"></strong>
+        <button type="button" id="read-mode" aria-controls="viewer-image" hidden>Text view</button>
         <button type="button" id="fit" aria-pressed="false" aria-controls="viewer-image">Zoom in</button>
         <button type="button" aria-label="Close preview" autofocus id="close">
           <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-close"></use></svg>
@@ -597,8 +665,116 @@
         aria-label="Image area, scroll to pan when zoomed"
       >
         <span></span>
+        <div class="kit-text light" hidden>
+          <article>
+            <p class="kicker">Retail operations &amp; software</p>
+            <h2>I build software for the people who run stores.</h2>
+            <p><a href="#work">See the case study</a></p>
+            <ul>
+              <li>20+ years in retail operations</li>
+              <li>6 stores led in Indiana and Michigan</li>
+              <li>$12M annual revenue managed</li>
+            </ul>
+            <h3>Brian Howard</h3>
+            <p>Retail operator and software developer · Fort Wayne, Indiana</p>
+            <p>
+              I’ve led six store openings. I build software and AI tools to help managers decide which shifts
+              need more staff, what to restock and which stores need a visit.
+            </p>
+            <h3>Selected projects</h3>
+            <p>20+ product concepts · 6+ active projects</p>
+            <dl>
+              <dt><a href="#work">Retail operations platform</a></dt>
+              <dd>
+                Which store needs a call? In one private app, managers can compare sales, review staffing and
+                assign follow-up tasks.
+              </dd>
+              <dt>Clover POS applications</dt>
+              <dd>
+                Store teams can apply multi-buy discounts at checkout and manage inventory through Clover.
+              </dd>
+              <dt>AI executive assistant</dt>
+              <dd>
+                A daily briefing gathers meeting notes and business updates so leaders can see which decisions
+                still need their attention.
+              </dd>
+              <dt><a href="https://anygivenpick.app/" target="_blank" rel="noopener">Any Given Pick</a></dt>
+              <dd>
+                Fans pick the winners of weekly pro football games. The app scores their picks and updates the
+                standings.
+              </dd>
+              <dt><a href="#lab">VoltMap</a></dt>
+              <dd>
+                Drivers compare nearby EV chargers and plan a route to a reliable stop. This iPhone app is in
+                development.
+              </dd>
+              <dt>Political strategy game</dt>
+              <dd>
+                Players campaign for office, make decisions in government and consult AI advisors along the
+                way.
+              </dd>
+            </dl>
+          </article>
+          <article>
+            <p class="kicker">Technology partnerships</p>
+            <h2>Will it work on a busy Saturday?</h2>
+            <p>
+              When I test a tool, I start with a task someone needs to finish. Can a store associate
+              photograph a display, send it to the right manager and get back to the floor without asking for
+              help?
+            </p>
+            <h3>What I offer partners.</h3>
+            <p>
+              I test products in my own retail, software and AI projects. You get specific feedback on what
+              worked, where I got stuck and what I kept using.
+            </p>
+            <dl>
+              <dt>Real-world testing</dt>
+              <dd>
+                I try a complete task, from setting up the product to sharing the finished work with a
+                teammate.
+              </dd>
+              <dt>Product fit</dt>
+              <dd>
+                I identify who benefits, which steps the product removes and where a team still needs a
+                workaround.
+              </dd>
+              <dt>Bug reports and feedback</dt>
+              <dd>
+                You get steps to reproduce each issue, the expected result, what actually happened and
+                suggestions for a fix.
+              </dd>
+              <dt>Reviews and content</dt>
+              <dd>
+                I can share written reviews, project notes and case studies, with screenshots or product
+                photos to illustrate the work.
+              </dd>
+              <dt>Long-term testing</dt>
+              <dd>
+                I report back on which features became part of my routine, which ones I stopped using and why.
+              </dd>
+            </dl>
+            <h3>Products I test</h3>
+            <dl>
+              <dt>Software</dt>
+              <dd>AI tools and APIs, developer tools, cloud platforms and SaaS.</dd>
+              <dt>Hardware</dt>
+              <dd>Laptops, desktops, monitors and accessories.</dd>
+              <dt>Connected equipment</dt>
+              <dd>Audio and video gear, networking equipment and smart devices.</dd>
+            </dl>
+            <h3>Have a product in mind?</h3>
+            <p>Tell me who it’s for and what you’d like me to test.</p>
+            <p><a href="mailto:brian@droidan1.dev?subject=Technology%20partnership">Email Brian</a></p>
+          </article>
+          <div class="kit-links">
+            <a href="#top">droidan1.dev</a>
+            <a href="mailto:brian@droidan1.dev">brian@droidan1.dev</a>
+            <a href="https://github.com/Droidan1" target="_blank" rel="noopener">github.com/Droidan1</a>
+          </div>
+        </div>
       </div>
     </dialog>
-    <script src="script.js?v=20261217-1"></script>
+    <script src="script.js?v=20261217-2"></script>
   </body>
 </html>

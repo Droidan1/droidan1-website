@@ -85,7 +85,15 @@
   const title = document.querySelector("#viewer-name");
   const fit = document.querySelector("#fit");
   const image = new Image();
-  pan.querySelector("span").append(image);
+  const imageFrame = pan.querySelector("span");
+  imageFrame.append(image);
+  const kitPages = Array.from(document.querySelectorAll(".kit-pages a"));
+  const pageControls = viewer.querySelector("#page-controls");
+  const pageButtons = Array.from(pageControls.querySelectorAll("button"));
+  const readMode = viewer.querySelector("#read-mode");
+  const kitText = viewer.querySelector(".kit-text");
+  const articles = kitText.querySelectorAll("article");
+  let currentLink;
   const pictures = {
     dash: [
       "Retail dashboard and store photos · Sample data",
@@ -106,8 +114,33 @@
   function zoom(enabled) {
     viewer.classList.toggle("zoomed", enabled);
     fit.setAttribute("aria-pressed", String(enabled));
-    fit.textContent = enabled ? "Fit to screen" : "Zoom in";
+    const fitLabel = pageControls.hidden ? "Fit to screen" : "Fit page";
+    fit.textContent = enabled ? fitLabel : "Zoom in";
     pan.scrollLeft = pan.scrollTop = 0;
+  }
+
+  function showPicture(link, asText = false) {
+    currentLink = link;
+    const type = link.dataset.zoom;
+    viewer.dataset.picture = type;
+    pageControls.hidden = readMode.hidden = type !== "kit";
+    if (type === "kit") {
+      const page = kitPages.indexOf(link);
+      title.textContent = link.querySelector("strong").textContent;
+      image.alt = link.querySelector("img").alt;
+      pageButtons.forEach((button, index) => {
+        button.setAttribute("aria-pressed", String(index === page));
+        articles[index].hidden = index !== page;
+      });
+    } else {
+      [title.textContent, image.alt] = pictures[type];
+    }
+    kitText.hidden = !asText;
+    imageFrame.hidden = fit.hidden = asText;
+    readMode.textContent = asText ? "Page view" : "Text view";
+    pan.setAttribute("aria-label", asText ? "Media kit text" : "Image area, scroll to pan when zoomed");
+    if (!asText) image.src = link.href;
+    zoom(false);
   }
 
   // Keep the original image link for browser shortcuts and older browsers.
@@ -116,14 +149,31 @@
       link.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
-        const type = link.dataset.zoom;
-        [title.textContent, image.alt] = pictures[type];
-        image.src = link.href;
-        viewer.dataset.picture = type;
-        zoom(false);
+        showPicture(link);
         viewer.showModal();
       });
     }
+    pageButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showPicture(kitPages[index], !kitText.hidden));
+    });
+    viewer.addEventListener("keydown", (event) => {
+      // Leave arrow keys available for scrolling a magnified page.
+      if (pageControls.hidden || viewer.classList.contains("zoomed")) return;
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      const page = (kitPages.indexOf(currentLink) + step + kitPages.length) % kitPages.length;
+      showPicture(kitPages[page], !kitText.hidden);
+      pageButtons[page].focus();
+    });
+    readMode.addEventListener("click", () => showPicture(currentLink, kitText.hidden));
+    kitText.addEventListener("click", (event) => {
+      if (event.target.closest('a[href^="#"]')) viewer.close();
+    });
+    image.addEventListener("error", () => {
+      if (viewer.open && !pageControls.hidden && kitText.hidden) showPicture(currentLink, true);
+    });
     fit.addEventListener("click", () => zoom(!viewer.classList.contains("zoomed")));
     viewer.querySelector("#close").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", (event) => {

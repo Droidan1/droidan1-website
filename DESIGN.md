@@ -58,13 +58,14 @@ Keep headings readable when the font changes or the page zooms. Use system sans-
 - **Experience** uses three clearly labeled facts about Brian’s career. Group the number with its meaning. Revenue managed is a measure of responsibility. It is never a claim about incremental sales.
 - **Case study** uses three user-controlled tabs. Give each tab a question, a specific action and an enlarged view of the relevant product detail. Keep “Sample data” visible with every example, including in the image viewer.
 - **Services** uses four plain rows separated by rules. Each names a task and describes what a manager could do differently.
+- **Media kit** shows both pages together at `#media-kit`. Open either page in the shared viewer and let readers switch pages, zoom or read the same content as text. Keep the PDF download separate.
 - **Contact** asks for the number of stores and one recurring issue. Keep a readable, copyable email address alongside the mail link.
 
 ## 5. Layout
 
 Use an outer width of 1,312px with roughly 5.6vw side margins. On wide screens the opening splits 46/51 with 3% between the columns. Reading sections use a narrower title column and a wider explanatory column. Use 64–116px between sections and 18–34px between related elements. Let content determine the height of the opening. Avoid a minimum full-screen height.
 
-Preserve deep links to `#work`, `#solutions`, `#approach`, `#diagnostic`, `#lab` and `#contact`. Keep the diagnostic, pilot and expansion steps visible together. The engagement starts with a map of one workflow and a proposed pilot. A wider rollout depends on the pilot’s results.
+Preserve deep links to `#work`, `#solutions`, `#approach`, `#diagnostic`, `#lab`, `#media-kit` and `#contact`. Keep the diagnostic, pilot and expansion steps visible together. The engagement starts with a map of one workflow and a proposed pilot. A wider rollout depends on the pilot’s results.
 
 ## 6. Depth and motion
 
