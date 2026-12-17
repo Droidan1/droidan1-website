@@ -1,97 +1,158 @@
-(function () {
-  "use strict";
+(() => {
+  const menu = document.querySelector(".menu");
+  const header = document.querySelector(".nav-wrap");
+  const links = Array.from(document.querySelectorAll("#main-nav a"));
+  const sections = Array.from(document.querySelectorAll("main > section[id]"));
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const carousel = document.querySelector("[data-carousel]");
-
-  if (carousel) {
-    const tabs = Array.from(carousel.querySelectorAll("[data-slide]"));
-    const panels = Array.from(carousel.querySelectorAll("[role='tabpanel']"));
-
-    function showSlide(index, moveFocus) {
-      tabs.forEach(function (tab, tabIndex) {
-        const selected = tabIndex === index;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.setAttribute("tabindex", selected ? "0" : "-1");
-        panels[tabIndex].hidden = !selected;
-        panels[tabIndex].classList.toggle("is-active", selected);
-      });
-
-      if (moveFocus) tabs[index].focus();
-
-      if (!reduceMotion && window.gsap) {
-        window.gsap.fromTo(
-          panels[index],
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }
-        );
-      }
-    }
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        showSlide(index, false);
-      });
-
-      tab.addEventListener("keydown", function (event) {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-        event.preventDefault();
-        const direction = event.key === "ArrowRight" ? 1 : -1;
-        const nextIndex = (index + direction + tabs.length) % tabs.length;
-        showSlide(nextIndex, true);
-      });
-    });
+  function setMenu(open) {
+    header.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
-  document.querySelectorAll(".mobile-menu nav a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      const menu = link.closest("details");
-      if (menu) menu.open = false;
+  menu.hidden = false;
+  menu.addEventListener("click", () => {
+    const opening = !header.classList.contains("open");
+    setMenu(opening);
+    if (opening) links[0].focus({ preventScroll: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  matchMedia("(min-width: 801px)").addEventListener("change", () => setMenu(false));
+
+  let lastSection;
+  function updateNavigation() {
+    const marker = window.innerHeight * 0.32;
+    const current = sections.filter((section) => section.getBoundingClientRect().top < marker).pop();
+    if (current === lastSection) return;
+    lastSection = current;
+    for (const link of links) {
+      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  updateNavigation();
+
+  const tabs = Array.from(document.querySelectorAll(".switcher [role=tab]"));
+  function showTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      switch (event.key) {
+        case "ArrowRight":
+          next = (index + 1) % tabs.length;
+          break;
+        case "ArrowLeft":
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      showTab(tabs[next]);
+      tabs[next].focus();
     });
   });
 
-  if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+  const viewer = document.querySelector("#viewer");
+  const pan = viewer.querySelector(".pan");
+  const title = document.querySelector("#viewer-name");
+  const fit = document.querySelector("#fit");
+  const image = new Image();
+  pan.querySelector("span").append(image);
+  const pictures = {
+    dash: [
+      "Retail dashboard and store photos · Sample data",
+      "Sales trends at six example stores and a mobile photo submission screen.",
+    ],
+    mobile: [
+      "Store photo submission · Sample data",
+      "The associate selects a store, chooses a category and uploads four photos.",
+    ],
+    marketing: [
+      "Campaign workspace · Sample data",
+      "Post editor, campaign results, and a promotional calendar.",
+    ],
+    game: ["Any Given Pick", "Desktop sign-in page and instructions for a weekly football pick’em game."],
+    map: ["VoltMap · iOS simulator", "Nearby EV chargers ranked on a map."],
+  };
 
-  window.gsap.registerPlugin(window.ScrollTrigger);
+  function zoom(enabled) {
+    viewer.classList.toggle("zoomed", enabled);
+    fit.setAttribute("aria-pressed", String(enabled));
+    fit.textContent = enabled ? "Fit to screen" : "Zoom in";
+    pan.scrollLeft = pan.scrollTop = 0;
+  }
 
-  window.gsap.from(".reveal-on-load", {
-    opacity: 0,
-    y: 36,
-    duration: 1.05,
-    stagger: 0.16,
-    ease: "power3.out"
-  });
-
-  window.gsap.utils.toArray(".project-card").forEach(function (card) {
-    const visual = card.querySelector(".project-visual");
-    if (!visual) return;
-
-    window.gsap.fromTo(
-      visual,
-      { scale: 0.88, opacity: 0.46 },
-      {
-        scale: 1,
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 88%",
-          end: "center 42%",
-          scrub: true
-        }
-      }
-    );
-
-    window.gsap.to(visual, {
-      opacity: 0.42,
-      ease: "none",
-      scrollTrigger: {
-        trigger: card,
-        start: "bottom 58%",
-        end: "bottom 18%",
-        scrub: true
-      }
+  // Keep the original image link for browser shortcuts and older browsers.
+  if (typeof viewer.showModal === "function") {
+    for (const link of document.querySelectorAll("a[data-zoom]")) {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const type = link.dataset.zoom;
+        [title.textContent, image.alt] = pictures[type];
+        image.src = link.href;
+        viewer.dataset.picture = type;
+        zoom(false);
+        viewer.showModal();
+      });
+    }
+    fit.addEventListener("click", () => zoom(!viewer.classList.contains("zoomed")));
+    viewer.querySelector("#close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
     });
-  });
+    viewer.addEventListener("close", () => image.removeAttribute("src"));
+  }
 
+  const copy = document.querySelector("#copy");
+  const label = copy.querySelector("span");
+  const email = document.querySelector(".email");
+  let reset;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      label.textContent = "Email address copied";
+    } catch {
+      // If clipboard access is restricted, leave the address selected for manual copying.
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = "Email selected. Use Copy to save it.";
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      label.textContent = "Copy email address";
+    }, 3500);
+  });
 })();

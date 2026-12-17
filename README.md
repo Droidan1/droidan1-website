@@ -12,30 +12,30 @@ as supporting evidence in the Product Lab.
 
 - `index.html` — page content and semantic structure
 - `styles.css` — responsive layout and visual design
-- `script.js` — navigation, carousel, and GSAP motion
-- `assets/` — project screenshots
-- `vendor/` — local GSAP and ScrollTrigger builds
+- `script.js` — mobile menu, case study tabs, image viewer and contact actions
+- `assets/` — product screenshots, store backdrop and the local Geist font
+- `DESIGN.md` — visual style, content rules and responsive behavior
 - `vercel.json` — production cache headers
 - `Brian-Howard-Media-Kit.pdf` — downloadable media kit
-- `droidan1-logo-20260823.webp` — optimized header and footer logo
-- `droidan1-social-preview-20260823.jpg` — social sharing image
+- `droidan1-logo-clean-20260823.webp` — optimized header and footer logo
+- `droidan1-social-preview-20261217.jpg` — social sharing image
 
 ## Local preview
 
-From the project directory, run:
+The site uses static HTML, CSS and JavaScript. From the project directory, run
 
 ```sh
-python3 -m http.server 8767
+python3 -m http.server 8767 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8767.
+Then open http://127.0.0.1:8767.
 
 ## Updating the site
 
-1. Edit the HTML, CSS, JavaScript, or project assets.
+1. Follow [DESIGN.md](DESIGN.md) when changing layout, content or assets. Keep sample data labeled.
 2. When `styles.css` or `script.js` changes, update its version query in `index.html`.
 3. Keep replacement images optimized and give long-cached assets a new versioned filename.
-4. Preview at desktop and mobile sizes before publishing.
+4. Preview at desktop and phone sizes, including Safari. Test the navigation, case study tabs, image zoom, keyboard controls, contact links and PDF download.
 5. Push a feature branch and review the Vercel preview deployment.
 
 ## Deployment
