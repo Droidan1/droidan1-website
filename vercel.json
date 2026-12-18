@@ -112,6 +112,10 @@
       "source": "/Brian-Howard-Media-Kit.pdf",
       "headers": [
         {
+          "key": "Link",
+          "value": "<https://www.droidan1.dev/Brian-Howard-Media-Kit.pdf>; rel=\"canonical\""
+        },
+        {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }

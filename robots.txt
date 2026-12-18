@@ -1,0 +1,11 @@
+# Opt out of model training where it has a separate control.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+Disallow: /
+
+# Keep search, user-requested fetches and mixed-use crawlers open.
+User-agent: *
+Disallow:
+
+Sitemap: https://www.droidan1.dev/sitemap.xml
